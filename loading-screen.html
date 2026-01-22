@@ -1,0 +1,124 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <title>Addleman Manpower Services</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, rgba(34,211,238,0.18), #020617 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+  }
+
+  .loader-container {
+    text-align: center;
+    animation: fadeIn 0.8s ease;
+  }
+
+  .loader-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    animation: logoPulse 1.6s ease-in-out infinite;
+    filter: drop-shadow(0 0 16px rgba(34,211,238,0.85));
+  }
+
+  .loader-text {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .loader-text .white { color: #fff; }
+  .loader-text .accent { color: #22d3ee; margin-left: 6px; }
+
+  .loader-bar {
+    margin: 20px auto 0;
+    width: 240px;
+    height: 6px;
+    background: rgba(148,163,184,0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .loader-bar span {
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: linear-gradient(90deg,#22d3ee,#0ea5e9,#22d3ee);
+    animation: loadingMove 2.8s infinite ease-in-out;
+  }
+
+  @keyframes loadingMove {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(250%); }
+  }
+
+  @keyframes logoPulse {
+    0% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.85; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  </style>
+  </head>
+  <body>
+
+  <div class="loader-container">
+    <img src="logo.jpg" alt="Addleman Logo" class="loader-logo">
+    <div class="loader-text">
+      <span class="white">ADDLEMAN</span>
+      <span class="accent">Manpower</span>
+    </div>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
+  <script>
+
+
+  const logo = document.querySelector('.loader-logo');
+
+  function goNext() {
+    // Kunin position at size ng loader logo
+    const rect = logo.getBoundingClientRect();
+    sessionStorage.setItem("logoData", JSON.stringify({
+      x: rect.left + rect.width/2,
+      y: rect.top + rect.height/2,
+      size: rect.width
+    }));
+
+    // Flag para alam ng index na galing loader
+    sessionStorage.setItem('fromLoader', 'true');
+
+    // Redirect
+    location.replace('index.html');
+  }
+
+  if (logo.complete) {
+    setTimeout(goNext, 2200);
+  } else {
+    logo.onload = () => setTimeout(goNext, 2200);
+  }
+  </script>
+
+
+
+
+
+  </body>
+  </html>
+
+
+
